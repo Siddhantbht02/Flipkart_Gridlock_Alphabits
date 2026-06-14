@@ -1,0 +1,20 @@
+Gridlock Hackathon 2.0 - Traffic Prediction Model Approach (V9 Geometric Gravity)
+
+1. Approach Overview
+The V9 architecture resolves the temporal overfitting observed in V8 (where raw geohashes caused the models to memorize Day 48's intersection behaviors instead of generalizing to Day 49). To bridge the gap, we returned to the generalizable V7 Target Encoding, but algorithmically identified the 5 highest-traffic bottlenecks in the entire city (average demand > 0.85). We engineered 5 distinct 'Gravity Map' distance features, calculating the physical proximity of every data point to these massive hubs. This provided the gradient boosting trees with immense, generalizable geometric structures to split on without memorizing specific time-bound intersections.
+
+2. Feature Engineering & Preprocessing
+- Geometric Gravity Field: Five continuous distances (`dist_to_hub_1` to `dist_to_hub_5`) anchoring the city's worst traffic chokepoints.
+- Cyclical Time Encoding: Sine/Cosine transformations for 'hour', 'minute', and 'day_of_week'.
+- Spatial Clustering: K-Means segmentation of latitude/longitude into 20 Traffic Zones.
+- Geohash Macro-Regions: Prefix lengths 4 and 5 grouping.
+- Target Transformation: 'np.log1p' optimization space.
+
+3. Tools & Libraries Used
+- Python 3.11, Pandas, NumPy, scikit-learn
+- pygeohash, category_encoders
+- Models: CatBoostRegressor, LGBMRegressor, XGBRegressor
+
+4. Source Files Included
+- Gridlock_Traffic_Prediction.ipynb: The Jupyter Notebook containing the V9 Geometric pipeline.
+- model_script.py: The standalone Python script version.
